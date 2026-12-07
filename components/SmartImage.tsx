@@ -26,7 +26,8 @@ type Props = Omit<ImageProps, 'src'> & {
  */
 export default function SmartImage({ src, variant = 'full', sizes, fill, ...rest }: Props) {
   const remote = isMeliImage(src);
-  const publicStorage = /^https:\/\/[^/]*\.supabase\.co\/storage\/v1\/object\/public\//i.test(src);
+  // Storage público de Supabase, en la nube o auto-hospedado.
+  const publicStorage = /^https:\/\/[^/]+\/storage\/v1\/object\/public\//i.test(src);
   const finalSrc = remote ? meliImage(src, variant) : src;
 
   // Guard: `fill` sin `sizes` -> Next genera todos los anchos.
